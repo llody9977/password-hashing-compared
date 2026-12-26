@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.whl
+*.tar
+*.log
+.env*
+local-*
+.DS_Store
+Thumbs.db

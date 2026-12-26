@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!passwords.py
+!demo.py
+!contrast.py
+!benchmark.py
+!test_passwords.py
+!wheelhouse/
+!wheelhouse/.keep
+!wheelhouse/*.whl

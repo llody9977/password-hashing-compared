@@ -1,0 +1,66 @@
+Linux 7.3.9-0-virt
+Docker Engine 29.10.2
+Python base sha256:979e616872f487315bfcbf0363702aec93e81d3caa74ffd134082fa0e0631c68
+92d5dbda894e1e7d969b907bbe6ee25a9f4c5cd42ab844f4ffe427210579b3b4  Dockerfile
+639183621728ca6e9b42d37ec9df6a5b7e24e0aea72b05fa0c3bca9d29e0f469  .dockerignore
+3934e3cf1131ada1d72a50b762e97c6dacf08ab734812ab24bc4ca304e572c96  requirements.txt
+75da8f799f1a3e46cbc4be896850de65847abb09c007dea61c77a3eefa4a98d8  benchmark.py
+d6dd3471686af5caca1c1c29c8a2488fd59b3024a0619a909e5989b1a7432daf  contrast.py
+16fc7ee3c221df5991118a8ef203fd4bab710c125e1d4ea661c7a653edfbf839  demo.py
+3fc0f0834ff2573b82ee2d0a5c0ffd7084ebcd23df97a057a16e1fbd8b7944b1  passwords.py
+60c8a969cb75f6841aa7c519c14a0af43b26efa5bba337ca27ba0e205681dabc  test_passwords.py
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  356.4kB
+
+Step 1/12 : ARG PYTHON_IMAGE=python:3.12.16-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+Step 2/12 : FROM ${PYTHON_IMAGE}
+ ---> 979e616872f4
+Step 3/12 : LABEL org.opencontainers.image.title="Password hashing compared"       org.opencontainers.image.version="1.0.0"       org.opencontainers.image.source="https://github.com/llody9977/password-hashing-compared"
+ ---> Running in f221e5ce2010
+ ---> Removed intermediate container f221e5ce2010
+ ---> a62b0961fbf8
+Step 4/12 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+ ---> Running in 595fae1cde95
+ ---> Removed intermediate container 595fae1cde95
+ ---> caaeedf722bd
+Step 5/12 : WORKDIR /app
+ ---> Running in 8c555a2381e6
+ ---> Removed intermediate container 8c555a2381e6
+ ---> a25b8bb09c45
+Step 6/12 : COPY requirements.txt ./
+ ---> ab1098ae1610
+Step 7/12 : COPY wheelhouse/ /wheels/
+ ---> 6a6eccf71e65
+Step 8/12 : ARG PIP_NO_INDEX=0
+ ---> Running in 15f94a733de0
+ ---> Removed intermediate container 15f94a733de0
+ ---> 149f88ce363e
+Step 9/12 : RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all:         --find-links=/wheels -r requirements.txt && python -m pip check
+ ---> Running in c7719c32a76d
+Looking in links: /wheels
+Processing /wheels/argon2_cffi-25.1.0-py3-none-any.whl (from -r requirements.txt (line 2))
+Processing /wheels/argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 4))
+Processing /wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r requirements.txt (line 9))
+Processing /wheels/pycparser-3.12-py3-none-any.whl (from -r requirements.txt (line 15))
+Installing collected packages: pycparser, cffi, argon2-cffi-bindings, argon2-cffi
+Successfully installed argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 cffi-2.1.1 pycparser-3.12
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+No broken requirements found.
+ ---> Removed intermediate container c7719c32a76d
+ ---> 2e70fe0c22a3
+Step 10/12 : COPY passwords.py contrast.py demo.py test_passwords.py benchmark.py ./
+ ---> c1f7c190a680
+Step 11/12 : USER 65532:65532
+ ---> Running in 229fe39fdcef
+ ---> Removed intermediate container 229fe39fdcef
+ ---> 49e60723f624
+Step 12/12 : CMD ["python", "demo.py"]
+ ---> Running in c11b6a4f912f
+ ---> Removed intermediate container c11b6a4f912f
+ ---> 27acfee9c117
+Successfully built 27acfee9c117
+Successfully tagged password-hashing-compared:1.0.0
+Image sha256:27acfee9c117d3889d1763fa82ee5afbb9062edf6650b0273c972b85440be816 | user 65532:65532 | OS linux/amd64

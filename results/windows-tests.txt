@@ -1,0 +1,16 @@
+test_argon2id_fresh_salt_and_hash (test_passwords.PasswordTests.test_argon2id_fresh_salt_and_hash) ... ok
+test_argon2id_match_and_mismatch (test_passwords.PasswordTests.test_argon2id_match_and_mismatch) ... ok
+test_argon2id_only_accepts_the_known_profile (test_passwords.PasswordTests.test_argon2id_only_accepts_the_known_profile) ... ok
+test_argon2id_settings_and_lengths (test_passwords.PasswordTests.test_argon2id_settings_and_lengths) ... ok
+test_salt_and_single_pass_are_only_a_contrast (test_passwords.PasswordTests.test_salt_and_single_pass_are_only_a_contrast) ... ok
+test_scrypt_fresh_salt_and_hash (test_passwords.PasswordTests.test_scrypt_fresh_salt_and_hash) ... ok
+test_scrypt_invalid_records_fail_before_derivation (test_passwords.PasswordTests.test_scrypt_invalid_records_fail_before_derivation) ... ok
+test_scrypt_match_and_mismatch (test_passwords.PasswordTests.test_scrypt_match_and_mismatch) ... ok
+test_scrypt_other_known_profile (test_passwords.PasswordTests.test_scrypt_other_known_profile) ... ok
+test_scrypt_rfc7914_section12 (test_passwords.PasswordTests.test_scrypt_rfc7914_section12) ... ok
+test_scrypt_settings_and_lengths (test_passwords.PasswordTests.test_scrypt_settings_and_lengths) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.802s
+
+OK
